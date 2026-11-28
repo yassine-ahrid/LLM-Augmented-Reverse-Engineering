@@ -45,8 +45,18 @@
         50,
         54,
         111,
-        49
-      ]
+        49,
+        43,
+        47,
+        108,
+        54,
+        39,
+        49,
+        54
+      ],
+      "key": "0x42",
+      "decodes_to": "stage2.apt-sim.test"
     }
-  }
+  },
+  "notes": "IP and domain XOR-encoded with constant key 0x42. Registry key is plain."
 }
