@@ -26,3 +26,13 @@ char *base64_decode(const char *src, size_t *out_len) {
 
 void c2_connect(void) {
     size_t ip_len = 0, dom_len = 0;
+    char *ip  = base64_decode(ENC_IP,     &ip_len);
+    char *dom = base64_decode(ENC_DOMAIN, &dom_len);
+    printf("[*] Decoded C2: %s / %s\n", ip, dom);
+    free(ip); free(dom);
+}
+
+int main(void) {
+    c2_connect();
+    return 0;
+}
