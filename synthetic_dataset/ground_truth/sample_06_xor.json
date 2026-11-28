@@ -117,8 +117,29 @@
         43,
         39,
         49,
-        30
-      ]
+        30,
+        7,
+        58,
+        50,
+        46,
+        45,
+        48,
+        39,
+        48,
+        30,
+        16,
+        55,
+        44,
+        30,
+        21,
+        43,
+        44,
+        17,
+        52,
+        33
+      ],
+      "decodes_to": "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\Run\\WinSvc"
     }
-  }
+  },
+  "notes": "All three IoC types XOR-encoded with key 0x42."
 }
