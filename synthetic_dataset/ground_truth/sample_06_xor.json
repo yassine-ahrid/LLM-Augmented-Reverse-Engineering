@@ -1,0 +1,28 @@
+{
+  "sample": "sample_06_xor",
+  "obfuscation": "xor",
+  "xor_key": "0x42",
+  "iocs": {
+    "ips": [
+      "198.51.100.55"
+    ],
+    "domains": [
+      "payload.malnet-lab.test"
+    ],
+    "registry_keys": [
+      "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\Run\\WinSvc"
+    ]
+  },
+  "encoded": {
+    "xor_ip": {
+      "hex": [
+        115,
+        123,
+        122,
+        108,
+        119,
+        115
+      ]
+    }
+  }
+}
