@@ -77,7 +77,7 @@ class LlmAnalysis(BaseModel):
     suspicious_functions: Optional[List[str]] = []
     hallucination_flags: List[str]
     model_used: str
-    ollama_online: bool
+    ollama_online: bool = Field(description="True when Ollama was checked and is reachable.")
 
 
 class AnalyzeResponse(BaseModel):
@@ -259,13 +259,12 @@ def analyze_code(req: AnalyzeRequest):
     det_iocs = extract_from_code(code)
 
     # 2. LLM Call or Fallback
-    ollama_alive = check_ollama_alive()
-    model_to_use = req.model or DEFAULT_MODEL
-
-    if req.skip_llm or not ollama_alive:
+    ollama_alive = not req.skip_llm and check_ollama_alive()
+    if not ollama_alive:
         llm_data = generate_fallback_summary(code, det_iocs)
         used_model = "heuristic-engine (Ollama offline/skipped)"
     else:
+        model_to_use = req.model or DEFAULT_MODEL
         ollama_res = query_ollama(code, model=model_to_use)
         if ollama_res["success"]:
             llm_data = ollama_res["data"]
