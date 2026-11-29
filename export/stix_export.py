@@ -89,8 +89,7 @@ def generate_stix_bundle(
     # 4. Indicators for Windows Registry Keys
     for reg in iocs.get("registry_keys", []):
         ind_id = f"indicator--{uuid.uuid4()}"
-        # Escape backslashes for STIX pattern
-        escaped_reg = reg.replace("\\", "\\\\")
+        escaped_reg = reg.replace("\\", "\\\\").replace("'", "\\'")
         objects.append({
             "type": "indicator",
             "spec_version": "2.1",

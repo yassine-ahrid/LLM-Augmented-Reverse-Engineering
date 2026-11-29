@@ -27,3 +27,11 @@ def test_stix_bundle_structure():
     assert "malware" in types
     assert "indicator" in types
     assert "attack-pattern" in types
+
+
+def test_registry_key_pattern_escapes_apostrophe():
+    iocs = {"registry_keys": [r"HKCU\Software\Analyst's Tools"]}
+    bundle = generate_stix_bundle(iocs, [], {})
+    indicator = next(obj for obj in bundle["objects"] if obj["type"] == "indicator")
+
+    assert indicator["pattern"] == r"[windows-registry-key:key = 'HKCU\\Software\\Analyst\'s Tools']"
