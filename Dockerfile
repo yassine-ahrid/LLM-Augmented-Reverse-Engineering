@@ -22,3 +22,10 @@ COPY . /app
 # Expose FastAPI (8000) and Streamlit (8501)
 EXPOSE 8000 8501
 
+# Entrypoint script to start both FastAPI and Streamlit
+RUN echo '#!/bin/bash\n\
+uvicorn api.main:app --host 0.0.0.0 --port 8000 &\n\
+streamlit run ui/app.py --server.port 8501 --server.address 0.0.0.0\n\
+' > /app/entrypoint.sh && chmod +x /app/entrypoint.sh
+
+CMD ["/app/entrypoint.sh"]
